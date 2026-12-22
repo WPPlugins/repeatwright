@@ -13,7 +13,7 @@ global $wpdb;
 
 $repeatwright_settings = get_option( 'repeatwright_settings', array() );
 $repeatwright_keep     = ! empty( $repeatwright_settings['keep_data'] );
-$repeatwright_hooks    = array( 'repeatwright_nightly', 'repeatwright_recalc_batch', 'repeatwright_email_batch', 'repeatwright_update_customer', 'repeatwright_update_identities' );
+$repeatwright_hooks    = array( 'repeatwright_nightly', 'repeatwright_recalc_batch', 'repeatwright_email_batch', 'repeatwright_update_customer', 'repeatwright_update_identities', 'repeatwright_weekly_digest' );
 
 foreach ( $repeatwright_hooks as $repeatwright_hook ) {
 	wp_unschedule_hook( $repeatwright_hook );
@@ -41,6 +41,8 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $repeatwright_as_act
 delete_option( 'repeatwright_recalc_state' );
 delete_option( 'repeatwright_batch_lock' );
 delete_option( 'repeatwright_pending_identities' );
+delete_option( 'repeatwright_digest_last_sent' );
+delete_option( 'repeatwright_digest_last_run' );
 foreach ( (array) $wpdb->get_col( $wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( 'repeatwright_email_lock_' ) . '%' ) ) as $repeatwright_lock ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	delete_option( (string) $repeatwright_lock );
 }
@@ -53,7 +55,7 @@ if ( $repeatwright_keep ) {
 foreach ( array( 'repeatwright_customers', 'repeatwright_customer_products', 'repeatwright_customer_coupons', 'repeatwright_customer_months', 'repeatwright_segments', 'repeatwright_segment_members', 'repeatwright_emails', 'repeatwright_email_log', 'repeatwright_cohorts' ) as $repeatwright_table ) {
 	$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . $repeatwright_table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 }
-foreach ( array( 'repeatwright_settings', 'repeatwright_db_version', 'repeatwright_last_recalc', 'repeatwright_data_built', 'repeatwright_thresholds_cache', 'repeatwright_activated_at', 'repeatwright_erased_emails' ) as $repeatwright_option ) {
+foreach ( array( 'repeatwright_settings', 'repeatwright_db_version', 'repeatwright_last_recalc', 'repeatwright_data_built', 'repeatwright_thresholds_cache', 'repeatwright_activated_at', 'repeatwright_erased_emails', 'repeatwright_digest_snapshot' ) as $repeatwright_option ) {
 	delete_option( $repeatwright_option );
 }
 delete_metadata( 'user', 0, 'repeatwright_dismissed_notices', '', true );

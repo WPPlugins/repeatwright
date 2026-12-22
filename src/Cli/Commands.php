@@ -9,6 +9,7 @@ namespace Repeatwright\Cli;
 
 use Repeatwright\Db\SegmentRepository;
 use Repeatwright\Jobs\RecalcManager;
+use Repeatwright\Jobs\WeeklyDigestJob;
 use Repeatwright\Plugin;
 use Repeatwright\Segments\Membership;
 use Repeatwright\Services\CsvExporter;
@@ -17,7 +18,7 @@ use Repeatwright\Segments\Compiler;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * WP-CLI: wp repeatwright recalc|segments|export.
+ * WP-CLI: wp repeatwright recalc|segments|export|digest.
  */
 class Commands {
 
@@ -96,6 +97,70 @@ class Commands {
 				),
 			)
 		);
+		\WP_CLI::add_command(
+			'repeatwright digest',
+			array( $this, 'digest' ),
+			array(
+				'shortdesc' => 'Send the weekly summary email now (does not count as the scheduled weekly send).',
+				'synopsis'  => array(
+					array(
+						'type'    => 'positional',
+						'name'    => 'action',
+						'options' => array( 'send' ),
+					),
+					array(
+						'type'        => 'assoc',
+						'name'        => 'to',
+						'optional'    => true,
+						'description' => 'Send to this address instead of the saved recipients.',
+					),
+					array(
+						'type'        => 'flag',
+						'name'        => 'dry-run',
+						'optional'    => true,
+						'description' => 'Print the plain-text version instead of sending.',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Weekly summary: send now, or print it with --dry-run.
+	 *
+	 * @param array $args Args.
+	 * @param array $assoc Assoc.
+	 */
+	public function digest( array $args, array $assoc ): void {
+		if ( 'send' !== ( $args[0] ?? 'send' ) ) {
+			\WP_CLI::error( 'Unknown action. Use send.' );
+		}
+		$job = $this->plugin->get( WeeklyDigestJob::class );
+		if ( ! empty( $assoc['dry-run'] ) ) {
+			$text = $job->preview_text();
+			if ( null === $text ) {
+				\WP_CLI::error( 'Nothing to summarise yet: run wp repeatwright recalc run first.' );
+			}
+			foreach ( explode( "\n", rtrim( (string) $text, "\n" ) ) as $line ) {
+				\WP_CLI::line( $line );
+			}
+			return;
+		}
+		$to = null;
+		if ( isset( $assoc['to'] ) ) {
+			$to = strtolower( trim( (string) $assoc['to'] ) );
+			if ( ! is_email( $to ) ) {
+				\WP_CLI::error( 'Pass a valid email address with --to.' );
+			}
+		}
+		$result = $job->send_test( $to );
+		if ( is_wp_error( $result ) ) {
+			\WP_CLI::error( $result->get_error_message() );
+		}
+		if ( $result['sent'] < 1 ) {
+			\WP_CLI::error( 'wp_mail() could not send the email.' );
+		}
+		\WP_CLI::success( sprintf( 'Weekly summary sent to %s.', implode( ', ', $result['recipients'] ) ) );
 	}
 
 	/**

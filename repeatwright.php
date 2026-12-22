@@ -3,7 +3,7 @@
  * Plugin Name: Repeatwright – Customer Segments, RFM & Retention for WooCommerce
  * Plugin URI: https://emtiazzahid.github.io/plugins/repeatwright/
  * Description: Customer segments, RFM scores, repeat rate, LTV and cohort retention for WooCommerce, with segment export and one-off emails. Your data stays on your server.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REPEATWRIGHT_VERSION', '1.0.0' );
+define( 'REPEATWRIGHT_VERSION', '1.1.0' );
 define( 'REPEATWRIGHT_FILE', __FILE__ );
 define( 'REPEATWRIGHT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REPEATWRIGHT_URL', plugin_dir_url( __FILE__ ) );

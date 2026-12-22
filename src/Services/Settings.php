@@ -18,6 +18,8 @@ class Settings {
 
 	const SEGMENTS = array( 'champions', 'loyal', 'potential', 'new', 'promising', 'attention', 'sleep', 'risk', 'cant_lose', 'hibernating', 'lost' );
 
+	const DAYS = array( 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday' );
+
 	const EU_UK = array( 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'IS', 'LI', 'NO', 'CH' );
 
 	/**
@@ -52,6 +54,9 @@ class Settings {
 			'emails_per_minute'     => 50,
 			'log_retention_days'    => 30,
 			'keep_data'             => false,
+			'digest_enabled'        => false,
+			'digest_recipients'     => '',
+			'digest_day'            => 'monday',
 		);
 	}
 
@@ -145,7 +150,7 @@ class Settings {
 			}
 			$out['exclude_emails'] = implode( "\n", array_unique( $lines ) );
 		}
-		foreach ( array( 'merge_guests', 'count_refunded_orders', 'count_renewals', 'repeat_rate_window', 'require_optin', 'keep_data' ) as $bool ) {
+		foreach ( array( 'merge_guests', 'count_refunded_orders', 'count_renewals', 'repeat_rate_window', 'require_optin', 'keep_data', 'digest_enabled' ) as $bool ) {
 			if ( isset( $input[ $bool ] ) ) {
 				$out[ $bool ] = (bool) $input[ $bool ];
 			}
@@ -179,6 +184,41 @@ class Settings {
 		}
 		if ( isset( $input['log_retention_days'] ) ) {
 			$out['log_retention_days'] = max( 1, min( 365, (int) $input['log_retention_days'] ) );
+		}
+		if ( isset( $input['digest_recipients'] ) ) {
+			$out['digest_recipients'] = implode( "\n", self::email_list( sanitize_textarea_field( (string) $input['digest_recipients'] ) ) );
+		}
+		if ( isset( $input['digest_day'] ) ) {
+			$day               = strtolower( trim( (string) $input['digest_day'] ) );
+			$out['digest_day'] = in_array( $day, self::DAYS, true ) ? $day : 'monday';
+		}
+		return $out;
+	}
+
+	/**
+	 * Valid addresses from a comma, semicolon, space or newline separated list (or an array),
+	 * lowercased, each once, in their first order.
+	 *
+	 * @param mixed $value String list or array of addresses (anything else counts as empty).
+	 * @return string[]
+	 */
+	public static function email_list( $value ): array {
+		if ( is_array( $value ) ) {
+			$items = $value;
+		} elseif ( is_string( $value ) ) {
+			$items = (array) preg_split( '/[\s,;]+/', $value, -1, PREG_SPLIT_NO_EMPTY );
+		} else {
+			$items = array();
+		}
+		$out = array();
+		foreach ( $items as $item ) {
+			if ( ! is_string( $item ) ) {
+				continue;
+			}
+			$email = strtolower( trim( $item ) );
+			if ( '' !== $email && is_email( $email ) && ! in_array( $email, $out, true ) ) {
+				$out[] = $email;
+			}
 		}
 		return $out;
 	}

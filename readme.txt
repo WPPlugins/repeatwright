@@ -4,7 +4,7 @@ Tags: woocommerce, customer segmentation, rfm, retention, customer lifetime valu
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,12 +43,16 @@ Repeatwright turns your existing WooCommerce orders into customer intelligence. 
 * Test send, schedule for a date and time in the site timezone, throttled batches through Action Scheduler (one batch per minute until everyone is sent), a per‑recipient log (the screen shows the latest 200 entries) and an automatic unsubscribe link.
 * Consent gate: when opt‑in is required, only customers whose orders carry a marketing opt‑in receive emails. The opt‑in is read from the order meta key `mailchimp_woocommerce_is_subscribed` (written by Mailchimp for WooCommerce), from the keys `_wc_marketing_optin` and `marketing_optin` (WooCommerce itself does not write them; a checkout field plugin or custom code can) or, when none of those keys is set on the order, from the `repeatwright_order_optin` filter. Required by default when the store's base country is in the EEA (the EU plus Iceland, Liechtenstein and Norway), the United Kingdom or Switzerland.
 
+**Weekly summary email**
+
+* Optional email to the store owner once a week (around 08:00 site time on the day you choose): new and returning customers for the last seven days compared with the seven before, repeat purchase rate, returning customers' share of revenue, every RFM segment with its change since last week, and links to your At Risk and Can't Lose customers. Counts and totals only, no customer details. Off by default; turn it on, set the recipients and send a test under Settings → Weekly summary.
+
 **Developers**
 
-Filters: `repeatwright_order_amount`, `repeatwright_count_order`, `repeatwright_counted_statuses`, `repeatwright_order_source`, `repeatwright_order_optin`, `repeatwright_segment_key`, `repeatwright_segment_fields`, `repeatwright_segment_rules`, `repeatwright_merge_tags`, `repeatwright_email_allowed`, `repeatwright_capability`, `repeatwright_ltv_buckets`, `repeatwright_coupon_email_limit`, `repeatwright_batch_time_budget`.
+Filters: `repeatwright_order_amount`, `repeatwright_count_order`, `repeatwright_counted_statuses`, `repeatwright_order_source`, `repeatwright_order_optin`, `repeatwright_segment_key`, `repeatwright_segment_fields`, `repeatwright_segment_rules`, `repeatwright_merge_tags`, `repeatwright_email_allowed`, `repeatwright_capability`, `repeatwright_ltv_buckets`, `repeatwright_coupon_email_limit`, `repeatwright_batch_time_budget`, `repeatwright_digest_recipients`, `repeatwright_digest_data`, `repeatwright_digest_subject`.
 Actions: `repeatwright_stats_computed`, `repeatwright_customer_updated`, `repeatwright_segment_entered`, `repeatwright_segment_left`, `repeatwright_email_sent`, `repeatwright_unsubscribed`.
 Helper: `repeatwright_customer_segment( $email_or_user_id )`.
-WP-CLI: `wp repeatwright recalc run|status|cancel`, `wp repeatwright segments list|refresh`, `wp repeatwright export --segment=<id> --file=<name>.csv` (the file is written to the repeatwright folder in uploads, with a random suffix added to the name).
+WP-CLI: `wp repeatwright recalc run|status|cancel`, `wp repeatwright segments list|refresh`, `wp repeatwright export --segment=<id> --file=<name>.csv` (the file is written to the repeatwright folder in uploads, with a random suffix added to the name), `wp repeatwright digest send [--to=<email>] [--dry-run]` (send the weekly summary now, or print its plain-text version).
 REST: `repeatwright/v1` (overview, customers, segments, cohorts, emails, settings).
 
 = More plugins by Emtiaz Zahid =
@@ -75,6 +79,10 @@ REST: `repeatwright/v1` (overview, customers, segments, cohorts, emails, setting
 = Does Repeatwright send my data anywhere? =
 
 No. Orders are aggregated inside your own database and emails go out through WooCommerce's mail transport. There are no external API calls.
+
+= Can I get the numbers by email? =
+
+Yes. Turn on the weekly summary under Settings → Weekly summary. Once a week, around 08:00 in your site's timezone on the day you pick, it emails new and returning customers, repeat rate, the returning customers' share of revenue and the number of customers in each segment, with the change since the previous week. It goes to the addresses you enter, or to the site admin email when you leave the field empty, and contains counts and money totals only: no customer names, email addresses or order details. Nothing is sent until statistics have been calculated. "Send a test now" sends the current numbers straight away; `wp repeatwright digest send --dry-run` prints them in the terminal.
 
 = Which orders are counted? =
 
@@ -125,6 +133,8 @@ Repeatwright stores, in your own database, a summary per customer built from you
 
 The summary is kept for as long as the plugin is installed and removed on uninstall unless "Keep customer stats, segments and emails when the plugin is uninstalled" is on under Settings → Advanced. The per-recipient email log, and the recipient list of sent or cancelled emails, are deleted by the nightly job once they are older than the number of days set under Settings → Consent (30 by default); the email's subject, body and sent/skipped counts are kept. This plugin does not contact any external service; emails are sent through your site's own mailer.
 
+The optional weekly summary email is sent through your site's own mailer to the addresses you enter under Settings → Weekly summary (or the site admin email). It contains aggregate counts and money totals only, never customer names, email addresses or order details; its links lead into wp-admin. To show the change since last week, the plugin keeps one option with last week's segment counts and the date of the last summary; both are removed on uninstall (the counts are kept when "Keep customer stats…" is on).
+
 CSV exports contain names, email addresses and order statistics. Exports from the admin screen are downloaded by your browser and not stored on the server. `wp repeatwright export --file=<name>.csv` writes the file to the `repeatwright` folder inside your uploads directory, adding a random 16-character suffix to the name so it cannot be guessed, and places an index.php and a deny-all .htaccess in that folder (the .htaccess only works on Apache-style servers). The command prints the full path. Move or delete the file once you have it. Uninstalling the plugin deletes that folder unless that same setting is on.
 
 The plugin registers a personal data exporter and eraser with the WordPress privacy tools (Tools → Export / Erase Personal Data). The export contains the stored summary for that address (including staff notes, consent and unsubscribe state, acquisition source, currency, products, categories, coupons, RFM scores and active months), its segment memberships with the date each was entered, and its segment email log entries. Erasure anonymises the customer record, deletes its segment memberships and remembers the address (as a hash) so a later recalculation does not rebuild it. When WooCommerce removes the personal data from an order (an erasure request, the "Remove personal data" order action or its personal data retention settings), Repeatwright rebuilds that customer's summary from their remaining orders and anonymises it when no counted order with that address is left. A suggested paragraph for your privacy policy is added under Settings → Privacy → Policy Guide.
@@ -139,13 +149,22 @@ Consent: segment emails only go to customers the store may contact. When "Requir
 4. Cohort retention heatmap.
 5. Customer drawer with order timeline and RFM explanation.
 6. Segment email composer with merge tags and consent summary.
+7. Weekly summary email: new and returning customers, repeat rate, returning revenue and segment changes.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: optional weekly summary email for the store owner: new and returning customers against the week before, repeat purchase rate, revenue from returning customers, and every RFM segment with its change since last week. Counts and totals only, no customer details. Off by default; turn it on under Settings → Weekly summary.
+* New: `wp repeatwright digest send [--to=<email>] [--dry-run]`.
+* New: `repeatwright_digest_recipients`, `repeatwright_digest_data` and `repeatwright_digest_subject` filters.
 
 = 1.0.0 =
 * Initial release: RFM segments, overview KPIs, customer explorer, segment builder, cohort retention, segment emails with consent gate, coupons, CSV export, privacy tools, WP-CLI and REST API.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds an optional weekly summary email for the store owner. Nothing is sent until you turn it on.
 
 = 1.0.0 =
 Initial release.

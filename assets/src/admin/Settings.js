@@ -7,6 +7,7 @@ export default function Settings( { meta } ) {
 	const [ s, setS ] = useState( null );
 	const [ notice, setNotice ] = useState( null );
 	const [ saving, setSaving ] = useState( false );
+	const [ testing, setTesting ] = useState( false );
 	useEffect( () => {
 		api.get( '/settings' ).then( setS ).catch( ( e ) => setNotice( { status: 'error', text: e.message } ) );
 	}, [] );
@@ -26,6 +27,25 @@ export default function Settings( { meta } ) {
 		}
 		setSaving( false );
 	};
+	const sendTest = async () => {
+		setTesting( true );
+		try {
+			const r = await api.post( '/settings/digest-test' );
+			setNotice( { status: 'success', text: sprintf( /* translators: %s: email addresses */ __( 'Test summary sent to %s.', 'repeatwright' ), ( r.recipients || [] ).join( ', ' ) ) } );
+		} catch ( e ) {
+			setNotice( { status: 'error', text: e.message } );
+		}
+		setTesting( false );
+	};
+	const days = [
+		[ 'monday', __( 'Monday', 'repeatwright' ) ],
+		[ 'tuesday', __( 'Tuesday', 'repeatwright' ) ],
+		[ 'wednesday', __( 'Wednesday', 'repeatwright' ) ],
+		[ 'thursday', __( 'Thursday', 'repeatwright' ) ],
+		[ 'friday', __( 'Friday', 'repeatwright' ) ],
+		[ 'saturday', __( 'Saturday', 'repeatwright' ) ],
+		[ 'sunday', __( 'Sunday', 'repeatwright' ) ],
+	];
 	const statuses = Object.fromEntries( ( meta.statuses || [] ).map( ( s ) => [ s.slug, s.label ] ) );
 	const roles = Object.fromEntries( ( meta.roles || [] ).map( ( r ) => [ r.slug, r.label ] ) );
 	const th = s.thresholds || {};
@@ -35,6 +55,7 @@ export default function Settings( { meta } ) {
 		{ name: 'rfm', title: __( 'RFM', 'repeatwright' ) },
 		{ name: 'consent', title: __( 'Consent', 'repeatwright' ) },
 		{ name: 'recalc', title: __( 'Recalculation', 'repeatwright' ) },
+		{ name: 'digest', title: __( 'Weekly summary', 'repeatwright' ) },
 		{ name: 'advanced', title: __( 'Advanced', 'repeatwright' ) },
 	];
 	return (
@@ -77,9 +98,23 @@ export default function Settings( { meta } ) {
 							<p className="repeatwright-muted">{ meta.next_nightly ? sprintf( __( 'Next nightly run: %s', 'repeatwright' ), meta.next_nightly ) : __( 'Nightly run not scheduled.', 'repeatwright' ) } { meta.queue_stale === true && __( 'Action Scheduler has stale jobs — WP-Cron may not be running.', 'repeatwright' ) }</p>
 							<p className="repeatwright-muted">{ __( 'WP-CLI: wp repeatwright recalc run · wp repeatwright segments list · wp repeatwright export --segment=ID --file=out.csv (written to the repeatwright folder in the uploads directory, with a random suffix added to the file name; the command prints the full path. The file contains personal data, delete it when done).', 'repeatwright' ) }</p>
 						</> }
+						{ tab.name === 'digest' && <>
+							<p className="repeatwright-muted">{ __( 'A weekly email to the store owner with new and returning customers, repeat rate, the returning customers’ share of revenue and the customers in each segment. Counts and totals only: no customer names, email addresses or order details.', 'repeatwright' ) }</p>
+							<ToggleControl label={ __( 'Send the weekly summary email', 'repeatwright' ) } checked={ !! s.digest_enabled } onChange={ ( v ) => set( 'digest_enabled', v ) } __nextHasNoMarginBottom />
+							<TextareaControl label={ __( 'Recipients (one per line or comma separated)', 'repeatwright' ) } help={ sprintf( /* translators: %s: site admin email address */ __( 'Leave empty to send to the site admin email (%s). Invalid addresses are removed when you save.', 'repeatwright' ), s.digest_admin_email || '' ) } placeholder={ s.digest_admin_email || '' } value={ s.digest_recipients } onChange={ ( v ) => set( 'digest_recipients', v ) } rows={ 3 } __nextHasNoMarginBottom />
+							<SelectControl label={ __( 'Send on', 'repeatwright' ) } help={ __( 'Sent around 08:00 in the site timezone, covering the seven days up to the day before.', 'repeatwright' ) } value={ s.digest_day } onChange={ ( v ) => set( 'digest_day', v ) } options={ days.map( ( [ value, label ] ) => ( { value, label } ) ) } __nextHasNoMarginBottom />
+							<p className="repeatwright-muted">
+								{ s.digest_enabled && s.digest_next
+									? sprintf( /* translators: %s: date and time of the next weekly summary */ __( 'Next summary: %s', 'repeatwright' ), s.digest_next )
+									: __( 'The weekly summary is off.', 'repeatwright' ) }
+								{ s.digest_last_run && ' ' + sprintf( /* translators: 1: date and time, 2: outcome message */ __( 'Last run (%1$s): %2$s', 'repeatwright' ), s.digest_last_run.time, s.digest_last_run.message ) }
+							</p>
+							<p><Button variant="secondary" isBusy={ testing } disabled={ testing } onClick={ sendTest }>{ __( 'Send a test now', 'repeatwright' ) }</Button></p>
+							<p className="repeatwright-muted">{ __( 'The test goes to the saved recipients (save your changes first) and does not count as this week’s summary. WP-CLI: wp repeatwright digest send [--to=<email>] [--dry-run]', 'repeatwright' ) }</p>
+						</> }
 						{ tab.name === 'advanced' && <>
 							<ToggleControl label={ __( 'Keep customer stats, segments and emails when the plugin is uninstalled', 'repeatwright' ) } checked={ s.keep_data } onChange={ ( v ) => set( 'keep_data', v ) } __nextHasNoMarginBottom />
-							<p className="repeatwright-muted">{ __( 'Filters: repeatwright_order_amount, repeatwright_count_order, repeatwright_counted_statuses, repeatwright_order_source, repeatwright_order_optin, repeatwright_segment_key, repeatwright_segment_fields, repeatwright_segment_rules, repeatwright_merge_tags, repeatwright_email_allowed, repeatwright_capability, repeatwright_ltv_buckets, repeatwright_coupon_email_limit. Actions: repeatwright_stats_computed, repeatwright_customer_updated, repeatwright_segment_entered, repeatwright_segment_left, repeatwright_email_sent, repeatwright_unsubscribed. Helper: repeatwright_customer_segment( $email_or_user_id ).', 'repeatwright' ) }</p>
+							<p className="repeatwright-muted">{ __( 'Filters: repeatwright_order_amount, repeatwright_count_order, repeatwright_counted_statuses, repeatwright_order_source, repeatwright_order_optin, repeatwright_segment_key, repeatwright_segment_fields, repeatwright_segment_rules, repeatwright_merge_tags, repeatwright_email_allowed, repeatwright_capability, repeatwright_ltv_buckets, repeatwright_coupon_email_limit, repeatwright_digest_recipients, repeatwright_digest_data, repeatwright_digest_subject. Actions: repeatwright_stats_computed, repeatwright_customer_updated, repeatwright_segment_entered, repeatwright_segment_left, repeatwright_email_sent, repeatwright_unsubscribed. Helper: repeatwright_customer_segment( $email_or_user_id ).', 'repeatwright' ) }</p>
 						</> }
 					</div>
 				) }

@@ -39,6 +39,7 @@ class PrivacyPolicy {
 				esc_html__( 'The summary is kept for as long as the plugin is installed; the per-recipient email log and the recipient lists of sent emails are deleted after %d days. Customer summaries, segment memberships and email log entries are included in personal data exports. Personal data erasure requests anonymise the summary and delete its segment memberships, after which the address is not rebuilt from past orders.', 'repeatwright' ),
 				$days
 			) . '</p>'
+			. '<p>' . esc_html__( 'When the optional weekly summary email is turned on, it is sent through the site\'s own mailer to the addresses the store administrator enters (or the site admin email). It contains aggregate counts and money totals only, such as the number of new and returning customers and of customers in each segment, never customer names, email addresses or order details.', 'repeatwright' ) . '</p>'
 			. '<p>' . esc_html__( 'Staff can export customer lists as CSV files. Files created on the server with WP-CLI are stored in the repeatwright folder of the uploads directory, under a name with a random suffix, until staff delete them, or until the plugin is uninstalled without keeping its data.', 'repeatwright' ) . '</p>';
 
 		wp_add_privacy_policy_content( 'Repeatwright', $content );

@@ -7,6 +7,8 @@
 
 namespace Repeatwright;
 
+defined( 'ABSPATH' ) || exit;
+
 use Repeatwright\Admin\Assets;
 use Repeatwright\Admin\Exports;
 use Repeatwright\Admin\Menu;
@@ -22,6 +24,7 @@ use Repeatwright\Db\CustomerRepository;
 use Repeatwright\Db\EmailRepository;
 use Repeatwright\Db\Schema;
 use Repeatwright\Db\SegmentRepository;
+use Repeatwright\Email\DigestMailer;
 use Repeatwright\Email\Sender;
 use Repeatwright\Email\Unsubscribe;
 use Repeatwright\Integrations\OrderEditBox;
@@ -33,8 +36,10 @@ use Repeatwright\Jobs\Lock;
 use Repeatwright\Jobs\NightlyJob;
 use Repeatwright\Jobs\Queue;
 use Repeatwright\Jobs\RecalcManager;
+use Repeatwright\Jobs\WeeklyDigestJob;
 use Repeatwright\Reports\Cohorts;
 use Repeatwright\Reports\Overview;
+use Repeatwright\Reports\WeeklyDigest;
 use Repeatwright\Rest\CustomersController;
 use Repeatwright\Rest\EmailsController;
 use Repeatwright\Rest\OverviewController;
@@ -46,7 +51,6 @@ use Repeatwright\Segments\Membership;
 use Repeatwright\Services\CsvExporter;
 use Repeatwright\Services\Settings;
 
-defined( 'ABSPATH' ) || exit;
 
 /**
  * Tiny container: lazily builds services and wires hooks.
@@ -133,6 +137,12 @@ final class Plugin {
 				return new Membership( $this->get( SegmentRepository::class ), $this->get( Compiler::class ) );
 			case Overview::class:
 				return new Overview( $this->get( Settings::class ) );
+			case WeeklyDigest::class:
+				return new WeeklyDigest( $this->get( Settings::class ), $this->get( OrderReader::class ), $this->get( StatsBuilder::class ) );
+			case DigestMailer::class:
+				return new DigestMailer( $this->get( Settings::class ) );
+			case WeeklyDigestJob::class:
+				return new WeeklyDigestJob( $this->get( WeeklyDigest::class ), $this->get( DigestMailer::class ), $this->get( Settings::class ) );
 			case Cohorts::class:
 				return new Cohorts( $this->get( CohortRepository::class ) );
 			case Unsubscribe::class:
@@ -164,7 +174,7 @@ final class Plugin {
 			case EmailsController::class:
 				return new EmailsController( $this->get( EmailRepository::class ), $this->get( Sender::class ), $this->get( EmailBatchJob::class ), $this->get( SegmentRepository::class ) );
 			case SettingsController::class:
-				return new SettingsController( $this->get( Settings::class ), $this->get( Scorer::class ) );
+				return new SettingsController( $this->get( Settings::class ), $this->get( Scorer::class ), $this );
 			case Assets::class:
 				return new Assets( $this->get( Settings::class ), $this->get( RecalcManager::class ) );
 			case Notices::class:
@@ -187,6 +197,7 @@ final class Plugin {
 		$this->get( RecalcManager::class )->register_hooks();
 		$this->get( NightlyJob::class )->register_hooks();
 		$this->get( EmailBatchJob::class )->register_hooks();
+		$this->get( WeeklyDigestJob::class )->register_hooks();
 		$this->get( Unsubscribe::class )->register_hooks();
 		$this->get( PrivacyErasure::class )->register_hooks();
 
@@ -250,7 +261,7 @@ final class Plugin {
 	 */
 	public function on_settings_saved(): void {
 		Settings::flush();
-		unset( $this->services[ CustomerIdentity::class ], $this->services[ OrderReader::class ], $this->services[ StatsBuilder::class ], $this->services[ Scorer::class ], $this->services[ IncrementalUpdater::class ], $this->services[ RecalcManager::class ], $this->services[ Sender::class ], $this->services[ Overview::class ] );
+		unset( $this->services[ CustomerIdentity::class ], $this->services[ OrderReader::class ], $this->services[ StatsBuilder::class ], $this->services[ Scorer::class ], $this->services[ IncrementalUpdater::class ], $this->services[ RecalcManager::class ], $this->services[ Sender::class ], $this->services[ Overview::class ], $this->services[ WeeklyDigest::class ], $this->services[ DigestMailer::class ], $this->services[ WeeklyDigestJob::class ] );
 	}
 
 	/**
@@ -381,6 +392,7 @@ final class Plugin {
 	 */
 	public static function deactivate(): void {
 		NightlyJob::unschedule();
+		WeeklyDigestJob::unschedule();
 		foreach ( array( RecalcManager::HOOK, EmailBatchJob::HOOK, self::HOOK_UPDATE_CUSTOMER, IncrementalUpdater::HOOK ) as $hook ) {
 			wp_unschedule_hook( $hook );
 			if ( function_exists( 'as_unschedule_all_actions' ) ) {

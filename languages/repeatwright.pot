@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Repeatwright – Customer Segments, RFM & Retention for WooCommerce 1.0.0\n"
+"Project-Id-Version: Repeatwright – Customer Segments, RFM & Retention for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/repeatwright\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-11T02:51:06+00:00\n"
+"POT-Creation-Date: 2026-12-22T03:50:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: repeatwright\n"
@@ -54,13 +54,15 @@ msgid "Segment not found."
 msgstr ""
 
 #: src/Admin/Exports.php:136
-#: src/Admin/Notices.php:79
+#: src/Admin/Notices.php:124
 #: src/Rest/BaseController.php:34
-#: src/Rest/SettingsController.php:54
+#: src/Rest/SettingsController.php:65
+#: src/Rest/SettingsController.php:113
 msgid "You are not allowed to do that."
 msgstr ""
 
 #: src/Admin/Menu.php:35
+#: assets/build/admin.js:1
 #: assets/src/admin/App.js:45
 msgid "Customer Insights"
 msgstr ""
@@ -70,6 +72,7 @@ msgid "Insights"
 msgstr ""
 
 #: src/Admin/Menu.php:63
+#: assets/build/admin.js:1
 #: assets/src/admin/App.js:18
 msgid "Settings"
 msgstr ""
@@ -82,19 +85,19 @@ msgstr ""
 msgid "This screen needs JavaScript."
 msgstr ""
 
-#: src/Admin/Notices.php:62
+#: src/Admin/Notices.php:108
 msgid "Repeatwright is ready."
 msgstr ""
 
-#: src/Admin/Notices.php:63
+#: src/Admin/Notices.php:109
 msgid "Build customer insights from your existing orders to see repeat rate, RFM segments and cohorts."
 msgstr ""
 
-#: src/Admin/Notices.php:65
+#: src/Admin/Notices.php:111
 msgid "Open Customer Insights"
 msgstr ""
 
-#: src/Admin/Notices.php:67
+#: src/Admin/Notices.php:113
 msgid "Dismiss"
 msgstr ""
 
@@ -117,7 +120,78 @@ msgid "The summary is kept for as long as the plugin is installed; the per-recip
 msgstr ""
 
 #: src/Admin/PrivacyPolicy.php:42
+msgid "When the optional weekly summary email is turned on, it is sent through the site's own mailer to the addresses the store administrator enters (or the site admin email). It contains aggregate counts and money totals only, such as the number of new and returning customers and of customers in each segment, never customer names, email addresses or order details."
+msgstr ""
+
+#: src/Admin/PrivacyPolicy.php:43
 msgid "Staff can export customer lists as CSV files. Files created on the server with WP-CLI are stored in the repeatwright folder of the uploads directory, under a name with a random suffix, until staff delete them, or until the plugin is uninstalled without keeping its data."
+msgstr ""
+
+#. translators: 1: site name, 2: new customers, 3: returning customers
+#: src/Email/DigestMailer.php:90
+#, php-format
+msgid "[%1$s] Repeatwright weekly summary: %2$d new, %3$d returning customers"
+msgstr ""
+
+#: src/Email/DigestMailer.php:227
+msgid "Repeatwright weekly summary"
+msgstr ""
+
+#. translators: 1: first day, 2: last day, 3: previous first day, 4: previous last day
+#: src/Email/DigestMailer.php:230
+#, php-format
+msgid "%1$s – %2$s (compared with %3$s – %4$s)"
+msgstr ""
+
+#: src/Email/DigestMailer.php:238
+msgid "New customers"
+msgstr ""
+
+#. translators: 1: previous number, 2: change
+#: src/Email/DigestMailer.php:242
+#: src/Email/DigestMailer.php:252
+#, php-format
+msgid "previous 7 days: %1$s, %2$s"
+msgstr ""
+
+#: src/Email/DigestMailer.php:248
+msgid "Returning customers"
+msgstr ""
+
+#: src/Email/DigestMailer.php:259
+msgid "Repeat purchase rate (customers whose first order was in these 7 days)"
+msgstr ""
+
+#: src/Email/DigestMailer.php:259
+msgid "Repeat purchase rate (all customers)"
+msgstr ""
+
+#. translators: 1: returning customers' revenue, 2: all revenue, 3: percentage
+#: src/Email/DigestMailer.php:290
+#, php-format
+msgid "Revenue from returning customers: %1$s of %2$s (%3$s)"
+msgstr ""
+
+#: src/Email/DigestMailer.php:294
+#: templates/emails/weekly-digest.php:66
+msgid "Worth acting on"
+msgstr ""
+
+#: src/Email/DigestMailer.php:300
+#: templates/emails/weekly-digest.php:74
+msgid "Segments (change since last week)"
+msgstr ""
+
+#. translators: %s: URL
+#: src/Email/DigestMailer.php:306
+#, php-format
+msgid "Dashboard: %s"
+msgstr ""
+
+#. translators: %s: URL
+#: src/Email/DigestMailer.php:308
+#, php-format
+msgid "You get this email because the weekly summary is on in Repeatwright. Turn it off under Settings → Weekly summary: %s"
 msgstr ""
 
 #: src/Email/MergeTags.php:24
@@ -169,6 +243,7 @@ msgid "Unsubscribe from marketing emails"
 msgstr ""
 
 #: src/Email/Sender.php:228
+#: assets/build/admin.js:1
 #: assets/src/admin/Emails.js:75
 msgid "Test"
 msgstr ""
@@ -229,6 +304,7 @@ msgstr ""
 #: src/Integrations/OrderEditBox.php:96
 #: src/Integrations/PrivacyErasure.php:236
 #: src/Segments/Compiler.php:26
+#: assets/build/admin.js:1
 #: assets/src/admin/Customers.js:84
 #: assets/src/admin/Drawer.js:37
 msgid "Orders"
@@ -251,6 +327,7 @@ msgstr ""
 #: src/Integrations/OrderEditBox.php:106
 #: src/Integrations/PrivacyErasure.php:253
 #: src/Segments/Compiler.php:40
+#: assets/build/admin.js:1
 #: assets/src/admin/Drawer.js:52
 msgid "Tags"
 msgstr ""
@@ -281,6 +358,7 @@ msgstr ""
 #: src/Integrations/PrivacyErasure.php:142
 #: src/Integrations/PrivacyErasure.php:243
 #: src/Integrations/UsersListColumn.php:52
+#: assets/build/admin.js:1
 #: assets/src/admin/Customers.js:84
 #: assets/src/admin/Emails.js:67
 #: assets/src/admin/Emails.js:124
@@ -289,6 +367,7 @@ msgid "Segment"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:146
+#: assets/build/admin.js:1
 #: assets/src/admin/CouponForm.js:13
 msgid "Type"
 msgstr ""
@@ -302,18 +381,21 @@ msgid "Repeatwright segment emails"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:164
+#: assets/build/admin.js:1
 #: assets/src/admin/Emails.js:69
 #: assets/src/admin/Emails.js:124
 msgid "Subject"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:168
+#: assets/build/admin.js:1
 #: assets/src/admin/Emails.js:124
 #: assets/src/admin/Emails.js:149
 msgid "Status"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:172
+#: assets/build/admin.js:1
 #: assets/src/admin/Emails.js:149
 msgid "Reason"
 msgstr ""
@@ -336,6 +418,7 @@ msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:229
 #: src/Segments/Compiler.php:43
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:164
 msgid "Email"
 msgstr ""
@@ -350,6 +433,7 @@ msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:232
 #: src/Segments/Compiler.php:34
+#: assets/build/admin.js:1
 #: assets/src/admin/Customers.js:84
 msgid "Country"
 msgstr ""
@@ -363,6 +447,7 @@ msgid "First order"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:235
+#: assets/build/admin.js:1
 #: assets/src/admin/Customers.js:84
 msgid "Last order"
 msgstr ""
@@ -432,11 +517,13 @@ msgid "Unsubscribed from marketing email"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:252
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:28
 msgid "Yes"
 msgstr ""
 
 #: src/Integrations/PrivacyErasure.php:252
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:28
 msgid "No"
 msgstr ""
@@ -465,6 +552,30 @@ msgstr ""
 
 #: src/Jobs/RecalcManager.php:183
 msgid "A recalculation is already running."
+msgstr ""
+
+#: src/Jobs/WeeklyDigestJob.php:181
+msgid "Not sent: customer statistics have not been computed yet, or there are no customers."
+msgstr ""
+
+#: src/Jobs/WeeklyDigestJob.php:187
+msgid "Not sent: the site could not send the email (check its mail settings) or there is no valid recipient."
+msgstr ""
+
+#. translators: %d: number of recipients
+#: src/Jobs/WeeklyDigestJob.php:193
+#, php-format
+msgid "Sent to %d recipient."
+msgid_plural "Sent to %d recipients."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Jobs/WeeklyDigestJob.php:207
+msgid "There is nothing to summarise yet: run a recalculation first."
+msgstr ""
+
+#: src/Jobs/WeeklyDigestJob.php:211
+msgid "No valid recipient."
 msgstr ""
 
 #. translators: %s: parameter name
@@ -559,6 +670,10 @@ msgstr ""
 
 #: src/Rest/SegmentsController.php:305
 msgid "RFM segments cannot be deleted."
+msgstr ""
+
+#: src/Rest/SettingsController.php:129
+msgid "The site could not send the email. Check its mail settings."
 msgstr ""
 
 #: src/Rfm/Segmenter.php:71
@@ -699,974 +814,1323 @@ msgstr ""
 msgid "Contains personal data. Handle according to your privacy policy."
 msgstr ""
 
-#: src/Services/Settings.php:191
+#: src/Services/Settings.php:231
 msgid "You have been unsubscribed from marketing emails from this store."
 msgstr ""
 
-#: src/Services/Settings.php:241
+#: src/Services/Settings.php:281
 msgid "Champions"
 msgstr ""
 
-#: src/Services/Settings.php:242
+#: src/Services/Settings.php:282
 msgid "Loyal"
 msgstr ""
 
-#: src/Services/Settings.php:243
+#: src/Services/Settings.php:283
 msgid "Potential Loyalist"
 msgstr ""
 
-#: src/Services/Settings.php:244
-#: assets/src/admin/Overview.js:75
+#: src/Services/Settings.php:284
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:85
 msgid "New"
 msgstr ""
 
-#: src/Services/Settings.php:245
+#: src/Services/Settings.php:285
 msgid "Promising"
 msgstr ""
 
-#: src/Services/Settings.php:246
+#: src/Services/Settings.php:286
 msgid "Needs Attention"
 msgstr ""
 
-#: src/Services/Settings.php:247
+#: src/Services/Settings.php:287
 msgid "About to Sleep"
 msgstr ""
 
-#: src/Services/Settings.php:248
+#: src/Services/Settings.php:288
 msgid "At Risk"
 msgstr ""
 
-#: src/Services/Settings.php:249
+#: src/Services/Settings.php:289
 msgid "Can't Lose"
 msgstr ""
 
-#: src/Services/Settings.php:250
+#: src/Services/Settings.php:290
 msgid "Hibernating"
 msgstr ""
 
-#: src/Services/Settings.php:251
+#: src/Services/Settings.php:291
 msgid "Lost"
 msgstr ""
 
+#: templates/emails/weekly-digest.php:46
+msgid "Revenue from returning customers"
+msgstr ""
+
+#. translators: 1: returning customers' revenue, 2: all revenue
+#: templates/emails/weekly-digest.php:52
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#: templates/emails/weekly-digest.php:86
+msgid "Open the dashboard"
+msgstr ""
+
+#: templates/emails/weekly-digest.php:87
+msgid "You get this email because the weekly summary is on in Repeatwright."
+msgstr ""
+
+#: templates/emails/weekly-digest.php:87
+msgid "Turn it off under Settings → Weekly summary."
+msgstr ""
+
+#: assets/build/admin.js:1
 #: assets/src/admin/api.js:105
 msgid "Your browser did not allow copying to the clipboard. Export the list as CSV instead."
 msgstr ""
 
-#: assets/src/admin/App.js:13
-msgid "Overview"
-msgstr ""
-
-#: assets/src/admin/App.js:14
-#: assets/src/admin/Cohorts.js:49
-#: assets/src/admin/Overview.js:50
-#: assets/src/admin/Segments.js:170
-msgid "Customers"
-msgstr ""
-
-#: assets/src/admin/App.js:15
-msgid "Segments"
-msgstr ""
-
-#: assets/src/admin/App.js:16
-msgid "Cohorts"
-msgstr ""
-
-#: assets/src/admin/App.js:17
-msgid "Emails"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:47
-msgid "Cohort retention"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:47
-msgid "rows: month of first order · columns: months since"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:49
-msgid "% retained"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:49
-#: assets/src/admin/Segments.js:170
-msgid "Revenue"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:50
-#: assets/src/admin/Customers.js:112
-#: assets/src/admin/Segments.js:161
-msgid "Export CSV"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:53
-msgid "No cohorts yet. Cohorts appear after the first recalculation for customers whose first order is within the last 12 months."
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:56
-msgid "Cohort"
-msgstr ""
-
-#: assets/src/admin/Cohorts.js:56
-msgid "Size"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:11
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:38
 #, js-format
-msgid "A WooCommerce coupon restricted to the email addresses of these %1$d customers. Repeatwright adds at most %2$d addresses to one coupon."
+msgid "Analysing orders: %1$s of %2$s…"
 msgstr ""
 
-#: assets/src/admin/CouponForm.js:12
-msgid "Code (blank = generated)"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:13
-msgid "Percentage"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:13
-msgid "Fixed cart amount"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:14
-msgid "Amount"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:15
-msgid "Expires"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:16
-msgid "Free shipping"
-msgstr ""
-
-#: assets/src/admin/CouponForm.js:17
-#: assets/src/admin/Customers.js:115
-msgid "Create coupon"
-msgstr ""
-
-#: assets/src/admin/Customers.js:55
-#: assets/src/admin/Segments.js:129
-#, js-format
-msgid "Copied %d email addresses."
-msgstr ""
-
-#: assets/src/admin/Customers.js:57
-#, js-format
-msgid "Tagged %1$d customers with “%2$s”."
-msgstr ""
-
-#: assets/src/admin/Customers.js:60
-#: assets/src/admin/Segments.js:123
-#, js-format
-msgid "Coupon %1$s created for %2$d emails."
-msgstr ""
-
-#: assets/src/admin/Customers.js:60
-#: assets/src/admin/Segments.js:123
-#, js-format
-msgid "Only the first %d addresses were added: Repeatwright limits the email restriction of one coupon to that many (developers can change it with the repeatwright_coupon_email_limit filter)."
-msgstr ""
-
-#: assets/src/admin/Customers.js:84
-#: assets/src/admin/Emails.js:149
-msgid "Customer"
-msgstr ""
-
-#: assets/src/admin/Customers.js:84
-msgid "Spent"
-msgstr ""
-
-#: assets/src/admin/Customers.js:84
-msgid "AOV"
-msgstr ""
-
-#: assets/src/admin/Customers.js:84
-msgid "Days since"
-msgstr ""
-
-#: assets/src/admin/Customers.js:84
-msgid "Source"
-msgstr ""
-
-#: assets/src/admin/Customers.js:93
-msgid "Search name or email…"
-msgstr ""
-
-#: assets/src/admin/Customers.js:94
-msgid "All segments"
-msgstr ""
-
-#: assets/src/admin/Customers.js:95
-msgid "Spent ≥"
-msgstr ""
-
-#: assets/src/admin/Customers.js:96
-msgid "Spent ≤"
-msgstr ""
-
-#: assets/src/admin/Customers.js:97
-msgid "Orders ≥"
-msgstr ""
-
-#: assets/src/admin/Customers.js:98
-msgid "Orders ≤"
-msgstr ""
-
-#: assets/src/admin/Customers.js:99
-msgid "Last order from"
-msgstr ""
-
-#: assets/src/admin/Customers.js:100
-msgid "to"
-msgstr ""
-
-#: assets/src/admin/Customers.js:101
-msgid "Any country"
-msgstr ""
-
-#: assets/src/admin/Customers.js:102
-msgid "Any source"
-msgstr ""
-
-#: assets/src/admin/Customers.js:103
-msgid "Any tag"
-msgstr ""
-
-#: assets/src/admin/Customers.js:104
-msgid "Bought in category…"
-msgstr ""
-
-#: assets/src/admin/Customers.js:105
-msgid "Product ID"
-msgstr ""
-
-#: assets/src/admin/Customers.js:106
-msgid "Coupon code"
-msgstr ""
-
-#: assets/src/admin/Customers.js:107
-msgid "Filter"
-msgstr ""
-
-#: assets/src/admin/Customers.js:108
-msgid "Reset"
-msgstr ""
-
-#: assets/src/admin/Customers.js:111
-#, js-format
-msgid "%d selected"
-msgstr ""
-
-#: assets/src/admin/Customers.js:111
-#: assets/src/admin/Segments.js:99
-#, js-format
-msgid "%s customers match"
-msgstr ""
-
-#: assets/src/admin/Customers.js:112
-#, js-format
-msgid "Export %d selected (CSV)"
-msgstr ""
-
-#: assets/src/admin/Customers.js:113
-#: assets/src/admin/Segments.js:162
-msgid "Copy emails"
-msgstr ""
-
-#: assets/src/admin/Customers.js:114
-#: assets/src/admin/Customers.js:154
-msgid "Add tag"
-msgstr ""
-
-#: assets/src/admin/Customers.js:126
-msgid "No customers yet. Run a recalculation to analyse your orders."
-msgstr ""
-
-#: assets/src/admin/Customers.js:126
-msgid "No customers match these filters."
-msgstr ""
-
-#: assets/src/admin/Customers.js:144
-msgid "page"
-msgstr ""
-
-#: assets/src/admin/Customers.js:151
-msgid "Add a tag"
-msgstr ""
-
-#: assets/src/admin/Customers.js:152
-msgid "Tag"
-msgstr ""
-
-#: assets/src/admin/Customers.js:153
-#, js-format
-msgid "Applies to %d selected customers."
-msgstr ""
-
-#: assets/src/admin/Customers.js:153
-#, js-format
-msgid "Applies to all %s customers matching the current filter."
-msgstr ""
-
-#: assets/src/admin/Customers.js:158
-msgid "Create a coupon for these customers"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:31
-msgid "Close"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:37
-msgid "User"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:37
-msgid "guest"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:39
-msgid "orders"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:40
-msgid "lifetime"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:41
-msgid "avg order"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:42
-msgid "days since last"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:43
-msgid "days between"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:44
-msgid "refunds"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:48
-msgid "Recency"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:48
-msgid "Frequency"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:48
-msgid "Monetary"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:51
-msgid "Not scored yet."
-msgstr ""
-
-#: assets/src/admin/Drawer.js:54
-msgid "Remove"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:55
-msgid "Add tag…"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:57
-msgid "Notes"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:59
-msgid "Save notes"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:60
-msgid "Marketing"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:61
-msgid "Opted in at checkout."
-msgstr ""
-
-#: assets/src/admin/Drawer.js:61
-msgid "Declined marketing at checkout."
-msgstr ""
-
-#: assets/src/admin/Drawer.js:61
-msgid "No consent information on orders."
-msgstr ""
-
-#: assets/src/admin/Drawer.js:62
-msgid "Unsubscribed from segment emails"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:63
-msgid "Top products"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:65
-msgid "Order timeline"
-msgstr ""
-
-#: assets/src/admin/Drawer.js:66
-#, js-format
-msgid "%d items"
-msgstr ""
-
-#: assets/src/admin/Emails.js:8
-msgid "unsubscribed"
-msgstr ""
-
-#: assets/src/admin/Emails.js:9
-msgid "invalid email"
-msgstr ""
-
-#: assets/src/admin/Emails.js:10
-msgid "not opted in"
-msgstr ""
-
-#: assets/src/admin/Emails.js:11
-msgid "excluded by a filter"
-msgstr ""
-
-#: assets/src/admin/Emails.js:17
-msgid "Hi {first_name},"
-msgstr ""
-
-#: assets/src/admin/Emails.js:48
-#, js-format
-msgid "Test sent to %s."
-msgstr ""
-
-#: assets/src/admin/Emails.js:57
-#, js-format
-msgid "Scheduled for %1$s (site time) to %2$d recipients (%3$d skipped for missing consent or unsubscribed)."
-msgstr ""
-
-#: assets/src/admin/Emails.js:57
-#, js-format
-msgid "Sending to %1$d recipients (%2$d skipped for missing consent or unsubscribed)."
-msgstr ""
-
-#: assets/src/admin/Emails.js:63
-msgid "Edit email"
-msgstr ""
-
-#: assets/src/admin/Emails.js:63
-msgid "New segment email"
-msgstr ""
-
-#: assets/src/admin/Emails.js:64
-msgid "Marketing opt-in is required: only customers who opted in at checkout (and have not unsubscribed) receive segment emails. Change this under Settings → Consent."
-msgstr ""
-
-#: assets/src/admin/Emails.js:68
-#, js-format
-msgid "%1$s of %2$s will receive it"
-msgstr ""
-
-#: assets/src/admin/Emails.js:70
-msgid "Body (HTML allowed)"
-msgstr ""
-
-#: assets/src/admin/Emails.js:72
-msgid "Coupon code (optional, use {coupon_code})"
-msgstr ""
-
-#: assets/src/admin/Emails.js:77
-msgid "Send test"
-msgstr ""
-
-#: assets/src/admin/Emails.js:78
-msgid "Preview"
-msgstr ""
-
-#: assets/src/admin/Emails.js:79
-msgid "Send"
-msgstr ""
-
-#: assets/src/admin/Emails.js:80
-#, js-format
-msgid "Schedule in site time, %s (blank = now)"
-msgstr ""
-
-#: assets/src/admin/Emails.js:81
-#, js-format
-msgid "Sent in batches of %d per minute through WooCommerce mail. An unsubscribe link is added automatically."
-msgstr ""
-
-#: assets/src/admin/Emails.js:82
-msgid "Schedule"
-msgstr ""
-
-#: assets/src/admin/Emails.js:82
-msgid "Send now"
-msgstr ""
-
-#: assets/src/admin/Emails.js:83
-msgid "Draft saved."
-msgstr ""
-
-#: assets/src/admin/Emails.js:83
-msgid "Save draft"
-msgstr ""
-
-#: assets/src/admin/Emails.js:84
-msgid "Back"
-msgstr ""
-
-#: assets/src/admin/Emails.js:116
-msgid "Delete this email?"
-msgstr ""
-
-#: assets/src/admin/Emails.js:121
-msgid "Segment emails"
-msgstr ""
-
-#: assets/src/admin/Emails.js:121
-msgid "New email"
-msgstr ""
-
-#: assets/src/admin/Emails.js:122
-msgid "No emails yet. Pick a segment, write a message with merge tags, send yourself a test, then send or schedule."
-msgstr ""
-
-#: assets/src/admin/Emails.js:124
-msgid "Sent / total"
-msgstr ""
-
-#: assets/src/admin/Emails.js:124
-msgid "When"
-msgstr ""
-
-#: assets/src/admin/Emails.js:130
-msgid "failed"
-msgstr ""
-
-#: assets/src/admin/Emails.js:131
-msgid "skipped"
-msgstr ""
-
-#: assets/src/admin/Emails.js:134
-#: assets/src/admin/Segments.js:160
-msgid "Edit"
-msgstr ""
-
+#: assets/build/admin.js:1
 #: assets/src/admin/Emails.js:135
 #: assets/src/admin/RecalcBar.js:40
 #: assets/src/admin/Segments.js:104
 msgid "Cancel"
 msgstr ""
 
-#: assets/src/admin/Emails.js:136
-msgid "Log"
-msgstr ""
-
-#: assets/src/admin/Emails.js:137
-#: assets/src/admin/Segments.js:166
-msgid "Delete"
-msgstr ""
-
-#: assets/src/admin/Emails.js:144
-msgid "Create a segment first."
-msgstr ""
-
-#: assets/src/admin/Emails.js:149
-msgid "Time (UTC)"
-msgstr ""
-
-#: assets/src/admin/Overview.js:46
-msgid "First order within"
-msgstr ""
-
-#: assets/src/admin/Overview.js:46
-msgid "All time"
-msgstr ""
-
-#: assets/src/admin/Overview.js:46
-#, js-format
-msgid "Last %d months"
-msgstr ""
-
-#: assets/src/admin/Overview.js:47
-#, js-format
-msgid "%d customers paid in more than one currency; spend is summed as-is."
-msgstr ""
-
-#: assets/src/admin/Overview.js:50
-#, js-format
-msgid "%s all time"
-msgstr ""
-
-#: assets/src/admin/Overview.js:51
-msgid "Repeat rate"
-msgstr ""
-
-#: assets/src/admin/Overview.js:51
-msgid "vs previous period"
-msgstr ""
-
-#: assets/src/admin/Overview.js:52
-msgid "Avg LTV"
-msgstr ""
-
-#: assets/src/admin/Overview.js:53
-msgid "Orders / customer"
-msgstr ""
-
-#: assets/src/admin/Overview.js:54
-msgid "Median days between orders"
-msgstr ""
-
-#: assets/src/admin/Overview.js:55
-msgid "Active last 90 days"
-msgstr ""
-
-#: assets/src/admin/Overview.js:57
-#: assets/src/admin/Segments.js:24
-#: assets/src/admin/Segments.js:179
-msgid "RFM segments"
-msgstr ""
-
-#: assets/src/admin/Overview.js:57
-msgid "all customers"
-msgstr ""
-
-#: assets/src/admin/Overview.js:67
-#, js-format
-msgid "%d customers are not scored yet (run a recalculation)."
-msgstr ""
-
-#: assets/src/admin/Overview.js:70
-msgid "Lifetime value distribution"
-msgstr ""
-
-#: assets/src/admin/Overview.js:74
-msgid "New vs returning revenue"
-msgstr ""
-
-#: assets/src/admin/Overview.js:75
-msgid "Returning"
-msgstr ""
-
-#: assets/src/admin/Overview.js:78
-msgid "Top customers"
-msgstr ""
-
-#: assets/src/admin/Overview.js:93
-msgid "Cohort retention →"
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:38
-#, js-format
-msgid "Analysing orders: %1$s of %2$s…"
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:48
-msgid "Build customer insights"
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:49
-#, js-format
-msgid "We will analyse %s orders to compute repeat rate, lifetime value, RFM segments and cohort retention. Everything stays on your server."
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:49
-msgid "Large stores take a few minutes. You can leave this page: the analysis continues in the background through Action Scheduler."
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:49
-msgid "This usually takes under a minute."
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:50
-msgid "Start"
-msgstr ""
-
-#: assets/src/admin/RecalcBar.js:51
-msgid "Action Scheduler is not available; the analysis runs through WP-Cron and while this tab is open."
-msgstr ""
-
+#: assets/build/admin.js:1
 #: assets/src/admin/RecalcBar.js:58
 #, js-format
 msgid "Last recalculated %s · %s customers"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/RecalcBar.js:58
 #, js-format
 msgid "%s customers"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/RecalcBar.js:59
 msgid "last run was cancelled"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/RecalcBar.js:61
 msgid "Recalculate"
 msgstr ""
 
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:48
+msgid "Build customer insights"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:49
+#, js-format
+msgid "We will analyse %s orders to compute repeat rate, lifetime value, RFM segments and cohort retention. Everything stays on your server."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:49
+msgid "Large stores take a few minutes. You can leave this page: the analysis continues in the background through Action Scheduler."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:49
+msgid "This usually takes under a minute."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:50
+msgid "Start"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/RecalcBar.js:51
+msgid "Action Scheduler is not available; the analysis runs through WP-Cron and while this tab is open."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:56
+msgid "First order within"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:56
+msgid "All time"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:56
+#, js-format
+msgid "Last %d months"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:57
+#, js-format
+msgid "%d customers paid in more than one currency; spend is summed as-is."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/App.js:14
+#: assets/src/admin/Cohorts.js:49
+#: assets/src/admin/Overview.js:60
+#: assets/src/admin/Segments.js:170
+msgid "Customers"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:60
+#, js-format
+msgid "%s all time"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:61
+msgid "Repeat rate"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:61
+msgid "vs previous period"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:62
+msgid "Avg LTV"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:63
+msgid "Orders / customer"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:64
+msgid "Median days between orders"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:65
+msgid "Active last 90 days"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:67
+#: assets/src/admin/Segments.js:24
+#: assets/src/admin/Segments.js:179
+msgid "RFM segments"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:67
+msgid "all customers"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:77
+#, js-format
+msgid "%d customers are not scored yet (run a recalculation)."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:80
+msgid "Lifetime value distribution"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:84
+msgid "New vs returning revenue"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:85
+msgid "Returning"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:88
+msgid "Top customers"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Overview.js:103
+msgid "Cohort retention →"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:31
+msgid "Close"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:37
+msgid "User"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:37
+msgid "guest"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:39
+msgid "orders"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:40
+msgid "lifetime"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:41
+msgid "avg order"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:42
+msgid "days since last"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:43
+msgid "days between"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:44
+msgid "refunds"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:48
+msgid "Recency"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:48
+msgid "Frequency"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:48
+msgid "Monetary"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:51
+msgid "Not scored yet."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:54
+msgid "Remove"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:55
+msgid "Add tag…"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:57
+msgid "Notes"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:59
+msgid "Save notes"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:60
+msgid "Marketing"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:61
+msgid "Opted in at checkout."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:61
+msgid "Declined marketing at checkout."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:61
+msgid "No consent information on orders."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:62
+msgid "Unsubscribed from segment emails"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:63
+msgid "Top products"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:65
+msgid "Order timeline"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Drawer.js:66
+#, js-format
+msgid "%d items"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:11
+#, js-format
+msgid "A WooCommerce coupon restricted to the email addresses of these %1$d customers. Repeatwright adds at most %2$d addresses to one coupon."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:12
+msgid "Code (blank = generated)"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:13
+msgid "Percentage"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:13
+msgid "Fixed cart amount"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:14
+msgid "Amount"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:15
+msgid "Expires"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:16
+msgid "Free shipping"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/CouponForm.js:17
+#: assets/src/admin/Customers.js:115
+msgid "Create coupon"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:55
+#: assets/src/admin/Segments.js:129
+#, js-format
+msgid "Copied %d email addresses."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:57
+#, js-format
+msgid "Tagged %1$d customers with “%2$s”."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:60
+#: assets/src/admin/Segments.js:123
+#, js-format
+msgid "Coupon %1$s created for %2$d emails."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:60
+#: assets/src/admin/Segments.js:123
+#, js-format
+msgid "Only the first %d addresses were added: Repeatwright limits the email restriction of one coupon to that many (developers can change it with the repeatwright_coupon_email_limit filter)."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:84
+#: assets/src/admin/Emails.js:149
+msgid "Customer"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:84
+msgid "Spent"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:84
+msgid "AOV"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:84
+msgid "Days since"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:84
+msgid "Source"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:93
+msgid "Search name or email…"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:94
+msgid "All segments"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:95
+msgid "Spent ≥"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:96
+msgid "Spent ≤"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:97
+msgid "Orders ≥"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:98
+msgid "Orders ≤"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:99
+msgid "Last order from"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:100
+msgid "to"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:101
+msgid "Any country"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:102
+msgid "Any source"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:103
+msgid "Any tag"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:104
+msgid "Bought in category…"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:105
+msgid "Product ID"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:106
+msgid "Coupon code"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:107
+msgid "Filter"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:108
+msgid "Reset"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:111
+#, js-format
+msgid "%d selected"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:111
+#: assets/src/admin/Segments.js:99
+#, js-format
+msgid "%s customers match"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:112
+#, js-format
+msgid "Export %d selected (CSV)"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:50
+#: assets/src/admin/Customers.js:112
+#: assets/src/admin/Segments.js:161
+msgid "Export CSV"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:113
+#: assets/src/admin/Segments.js:162
+msgid "Copy emails"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:114
+#: assets/src/admin/Customers.js:154
+msgid "Add tag"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:126
+msgid "No customers match these filters."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:126
+msgid "No customers yet. Run a recalculation to analyse your orders."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:144
+msgid "page"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:151
+msgid "Add a tag"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:152
+msgid "Tag"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:153
+#, js-format
+msgid "Applies to %d selected customers."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:153
+#, js-format
+msgid "Applies to all %s customers matching the current filter."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Customers.js:158
+msgid "Create a coupon for these customers"
+msgstr ""
+
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:20
 msgid "Product IDs, comma separated"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:26
 msgid "Choose a segment…"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:33
 msgid "Comma separated"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:35
 msgid "YYYY-MM-DD or -90 (days ago)"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:42
 msgid "Remove rule"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:53
 msgid "Match"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:54
 msgid "all (AND)"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:54
 msgid "any (OR)"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:55
 msgid "of the following"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:56
 msgid "Remove group"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:60
 msgid "+ Rule"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:61
 msgid "+ Group"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:94
 msgid "Edit segment"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:94
 #: assets/src/admin/Segments.js:175
 msgid "New segment"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:95
 msgid "Name"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:97
 msgid "The “Has active subscription” rule is available when WooCommerce Subscriptions is active."
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:103
 msgid "Save segment"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:126
 #, js-format
 msgid "Refreshed: %1$d members (%2$d entered, %3$d left)."
 msgstr ""
 
+#: assets/build/admin.js:1
+#: assets/src/admin/Segments.js:144
+msgid "Segment saved."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:134
+#: assets/src/admin/Segments.js:160
+msgid "Edit"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Segments.js:163
+msgid "Coupon"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Segments.js:165
+msgid "Refresh"
+msgstr ""
+
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:137
 #, js-format
 msgid "Delete segment “%s”?"
 msgstr ""
 
-#: assets/src/admin/Segments.js:144
-msgid "Segment saved."
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:137
+#: assets/src/admin/Segments.js:166
+msgid "Delete"
 msgstr ""
 
-#: assets/src/admin/Segments.js:163
-msgid "Coupon"
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:49
+#: assets/src/admin/Segments.js:170
+msgid "Revenue"
 msgstr ""
 
-#: assets/src/admin/Segments.js:165
-msgid "Refresh"
-msgstr ""
-
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:175
 msgid "Custom segments"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:176
 msgid "No custom segments yet. Combine spend, orders, recency, products, categories, coupons, country and tags into a reusable list."
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:179
 msgid "built-in, recomputed nightly"
 msgstr ""
 
+#: assets/build/admin.js:1
 #: assets/src/admin/Segments.js:182
 #, js-format
 msgid "Coupon for “%s”"
 msgstr ""
 
-#: assets/src/admin/Settings.js:23
-msgid "Settings saved. Changes to counted statuses or thresholds apply after the next recalculation."
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:47
+msgid "Cohort retention"
 msgstr ""
 
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:47
+msgid "rows: month of first order · columns: months since"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:49
+msgid "% retained"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:53
+msgid "No cohorts yet. Cohorts appear after the first recalculation for customers whose first order is within the last 12 months."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:56
+msgid "Cohort"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Cohorts.js:56
+msgid "Size"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:8
+msgid "unsubscribed"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:9
+msgid "invalid email"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:10
+msgid "not opted in"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:11
+msgid "excluded by a filter"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:17
+msgid "Hi {first_name},"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:63
+msgid "Edit email"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:63
+msgid "New segment email"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:64
+msgid "Marketing opt-in is required: only customers who opted in at checkout (and have not unsubscribed) receive segment emails. Change this under Settings → Consent."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:68
+#, js-format
+msgid "%1$s of %2$s will receive it"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:70
+msgid "Body (HTML allowed)"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:72
+msgid "Coupon code (optional, use {coupon_code})"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:48
+#, js-format
+msgid "Test sent to %s."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:77
+msgid "Send test"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:78
+msgid "Preview"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:79
+msgid "Send"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:80
+#, js-format
+msgid "Schedule in site time, %s (blank = now)"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:81
+#, js-format
+msgid "Sent in batches of %d per minute through WooCommerce mail. An unsubscribe link is added automatically."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:57
+#, js-format
+msgid "Scheduled for %1$s (site time) to %2$d recipients (%3$d skipped for missing consent or unsubscribed)."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:57
+#, js-format
+msgid "Sending to %1$d recipients (%2$d skipped for missing consent or unsubscribed)."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:82
+msgid "Schedule"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:82
+msgid "Send now"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:83
+msgid "Draft saved."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:83
+msgid "Save draft"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:84
+msgid "Back"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:121
+msgid "Segment emails"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:121
+msgid "New email"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:122
+msgid "No emails yet. Pick a segment, write a message with merge tags, send yourself a test, then send or schedule."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:124
+msgid "Sent / total"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:124
+msgid "When"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:130
+msgid "failed"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:131
+msgid "skipped"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:136
+msgid "Log"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:116
+msgid "Delete this email?"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:144
+msgid "Create a segment first."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Emails.js:149
+msgid "Time (UTC)"
+msgstr ""
+
+#. translators: %s: email addresses
+#: assets/build/admin.js:1
 #: assets/src/admin/Settings.js:34
+#, js-format
+msgid "Test summary sent to %s."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:41
+msgid "Monday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:42
+msgid "Tuesday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:43
+msgid "Wednesday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:44
+msgid "Thursday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:45
+msgid "Friday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:46
+msgid "Saturday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:47
+msgid "Sunday"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:54
 msgid "Data"
 msgstr ""
 
-#: assets/src/admin/Settings.js:35
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:55
 msgid "RFM"
 msgstr ""
 
-#: assets/src/admin/Settings.js:36
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:56
 msgid "Consent"
 msgstr ""
 
-#: assets/src/admin/Settings.js:37
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:57
 msgid "Recalculation"
 msgstr ""
 
-#: assets/src/admin/Settings.js:38
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:58
+msgid "Weekly summary"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:59
 msgid "Advanced"
 msgstr ""
 
-#: assets/src/admin/Settings.js:47
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:68
 msgid "Counted order statuses"
 msgstr ""
 
-#: assets/src/admin/Settings.js:49
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:70
 msgid "Exclude roles"
 msgstr ""
 
-#: assets/src/admin/Settings.js:51
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:72
 msgid "Exclude emails (one per line, @domain.com excludes a domain)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:52
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:73
 msgid "Merge guest orders with registered accounts by email"
 msgstr ""
 
-#: assets/src/admin/Settings.js:52
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:73
 msgid "Guest orders and account orders with the same billing email are one customer."
 msgstr ""
 
-#: assets/src/admin/Settings.js:52
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:73
 msgid "Accounts only include orders placed while logged in; a guest order placed with the email address of a registered account is not counted. Run a recalculation after changing this."
 msgstr ""
 
-#: assets/src/admin/Settings.js:53
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:74
 msgid "Count fully refunded orders (spend is always net of refunds)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:54
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:75
 msgid "Count subscription renewal orders"
 msgstr ""
 
-#: assets/src/admin/Settings.js:55
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:76
 msgid "Subscription renewal orders can be counted or left out when WooCommerce Subscriptions is active."
 msgstr ""
 
-#: assets/src/admin/Settings.js:56
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:77
 msgid "Repeat rate counts only customers whose first order is inside the selected date range"
 msgstr ""
 
-#: assets/src/admin/Settings.js:59
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:80
 msgid "Scoring method"
 msgstr ""
 
-#: assets/src/admin/Settings.js:59
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:80
 msgid "Quintiles (relative to your customer base)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:59
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:80
 msgid "Fixed thresholds"
 msgstr ""
 
-#: assets/src/admin/Settings.js:60
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:81
 msgid "Recency window (days). Customers with no order inside it are “Lost” and excluded from quintiles."
 msgstr ""
 
-#: assets/src/admin/Settings.js:62
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:83
 #, js-format
 msgid "Current cut points from %d customers — recency (days): %s · frequency (orders): %s · monetary: %s"
 msgstr ""
 
-#: assets/src/admin/Settings.js:64
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:85
 msgid "Recency cut points (days since last order, ascending: score 5 ≤ first)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:64
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:85
 msgid "Frequency cut points (orders, ascending)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:64
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:85
 msgid "Monetary cut points (lifetime spend, ascending)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:69
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:90
 msgid "Require marketing opt-in before sending segment emails"
 msgstr ""
 
-#: assets/src/admin/Settings.js:69
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:90
 msgid "Enabled by default when the store’s base country is in the EEA (the EU plus Iceland, Liechtenstein and Norway), the United Kingdom or Switzerland. The opt-in is read from the order meta key mailchimp_woocommerce_is_subscribed (written by Mailchimp for WooCommerce), from the keys _wc_marketing_optin and marketing_optin (not written by WooCommerce itself; a checkout field plugin or custom code can write them) or from the repeatwright_order_optin filter."
 msgstr ""
 
-#: assets/src/admin/Settings.js:70
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:91
 msgid "Unsubscribe confirmation text"
 msgstr ""
 
-#: assets/src/admin/Settings.js:70
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:91
 msgid "Shown after a customer clicks the unsubscribe link. Leave empty for the default."
 msgstr ""
 
-#: assets/src/admin/Settings.js:71
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:92
 msgid "Emails per minute"
 msgstr ""
 
-#: assets/src/admin/Settings.js:72
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:93
 msgid "Keep email logs and recipient lists for (days)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:75
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:96
 msgid "Nightly recalculation time (site timezone)"
 msgstr ""
 
-#: assets/src/admin/Settings.js:76
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:97
 msgid "Orders per batch"
 msgstr ""
 
-#: assets/src/admin/Settings.js:77
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:98
 #, js-format
 msgid "Next nightly run: %s"
 msgstr ""
 
-#: assets/src/admin/Settings.js:77
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:98
 msgid "Nightly run not scheduled."
 msgstr ""
 
-#: assets/src/admin/Settings.js:77
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:98
 msgid "Action Scheduler has stale jobs — WP-Cron may not be running."
 msgstr ""
 
-#: assets/src/admin/Settings.js:78
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:99
 msgid "WP-CLI: wp repeatwright recalc run · wp repeatwright segments list · wp repeatwright export --segment=ID --file=out.csv (written to the repeatwright folder in the uploads directory, with a random suffix added to the file name; the command prints the full path. The file contains personal data, delete it when done)."
 msgstr ""
 
-#: assets/src/admin/Settings.js:81
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:102
+msgid "A weekly email to the store owner with new and returning customers, repeat rate, the returning customers’ share of revenue and the customers in each segment. Counts and totals only: no customer names, email addresses or order details."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:103
+msgid "Send the weekly summary email"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:104
+msgid "Recipients (one per line or comma separated)"
+msgstr ""
+
+#. translators: %s: site admin email address
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:104
+#, js-format
+msgid "Leave empty to send to the site admin email (%s). Invalid addresses are removed when you save."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:105
+msgid "Send on"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:105
+msgid "Sent around 08:00 in the site timezone, covering the seven days up to the day before."
+msgstr ""
+
+#. translators: %s: date and time of the next weekly summary
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:108
+#, js-format
+msgid "Next summary: %s"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:109
+msgid "The weekly summary is off."
+msgstr ""
+
+#. translators: 1: date and time, 2: outcome message
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:110
+#, js-format
+msgid "Last run (%1$s): %2$s"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:112
+msgid "Send a test now"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:113
+msgid "The test goes to the saved recipients (save your changes first) and does not count as this week’s summary. WP-CLI: wp repeatwright digest send [--to=<email>] [--dry-run]"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:116
 msgid "Keep customer stats, segments and emails when the plugin is uninstalled"
 msgstr ""
 
-#: assets/src/admin/Settings.js:82
-msgid "Filters: repeatwright_order_amount, repeatwright_count_order, repeatwright_counted_statuses, repeatwright_order_source, repeatwright_order_optin, repeatwright_segment_key, repeatwright_segment_fields, repeatwright_segment_rules, repeatwright_merge_tags, repeatwright_email_allowed, repeatwright_capability, repeatwright_ltv_buckets, repeatwright_coupon_email_limit. Actions: repeatwright_stats_computed, repeatwright_customer_updated, repeatwright_segment_entered, repeatwright_segment_left, repeatwright_email_sent, repeatwright_unsubscribed. Helper: repeatwright_customer_segment( $email_or_user_id )."
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:117
+msgid "Filters: repeatwright_order_amount, repeatwright_count_order, repeatwright_counted_statuses, repeatwright_order_source, repeatwright_order_optin, repeatwright_segment_key, repeatwright_segment_fields, repeatwright_segment_rules, repeatwright_merge_tags, repeatwright_email_allowed, repeatwright_capability, repeatwright_ltv_buckets, repeatwright_coupon_email_limit, repeatwright_digest_recipients, repeatwright_digest_data, repeatwright_digest_subject. Actions: repeatwright_stats_computed, repeatwright_customer_updated, repeatwright_segment_entered, repeatwright_segment_left, repeatwright_email_sent, repeatwright_unsubscribed. Helper: repeatwright_customer_segment( $email_or_user_id )."
 msgstr ""
 
-#: assets/src/admin/Settings.js:87
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:24
+msgid "Settings saved. Changes to counted statuses or thresholds apply after the next recalculation."
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/Settings.js:122
 msgid "Save settings"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/App.js:13
+msgid "Overview"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/App.js:15
+msgid "Segments"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/App.js:16
+msgid "Cohorts"
+msgstr ""
+
+#: assets/build/admin.js:1
+#: assets/src/admin/App.js:17
+msgid "Emails"
 msgstr ""
